@@ -20,17 +20,14 @@ namespace day01 {
     std::vector<std::pair<int, int>> v(counter.begin(), counter.end());
     std::sort(v.begin(), v.end(), [](auto &a, auto &b) { return a.second > b.second; });
 
-    int totalPartOne = 1;
-    int totalPartTwo = 1;
+    int total = 1;
 
-    for (int i = 0; i < 3; i++) {
-      totalPartOne *= v[i].first;
+    for (int i = 0; i < 3; i++)
+    {
+      int idx = (part == 1) ? i : v.size() - 1 - i;
+      total *= v[idx].first;
     }
 
-    for (int i = v.size() - 1; i > v.size() - 4; i--) {
-      totalPartTwo *= v[i].first;
-    }
-
-    return part == 1 ? totalPartOne : totalPartTwo;
+    return total;
   }
 }
